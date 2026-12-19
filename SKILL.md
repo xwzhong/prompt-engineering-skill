@@ -1,33 +1,51 @@
 ---
-name: backend-prompts
-description: 新建、修改、拼装或评审后台服务发给大模型的提示词模板时必用。依据 Claude 提示工程指南，按 Markdown + XML 构造系统提示、用户消息和多步任务模板，验证变量边界和输出契约。适用于各模型和内联 prompt，不涉及普通网页、邮件或部署模板。
+name: prompt-engineering-skill
+description: Build, edit, assemble, or review backend LLM prompt templates using Markdown + XML. Use for system prompts, user messages, inline prompts, retries, tool workflows, and regression tests of rendered requests. 后台提示词模板构造、修改和评审时必用。 Excludes ordinary HTML, email and deployment templates.
+license: MIT
 ---
 
-# 后台提示词模板
+# Prompt Engineering Skill
 
-**每份发给模型的提示词模板都必须同时使用 Markdown + XML。** 这是项目要求。检查渲染后的消息正文，包括分开构造的 system、user、重试和多步调用中的每份模板。模型回复遵循调用方约定，可以是 JSON、纯文本或其他形式。保留 API 原生的角色、工具调用、工具结果和附件结构。
+**Every prompt template must combine Markdown headings and meaningful XML sections in the final message sent to the model.** Apply this rule separately to each templated system, user, retry and pipeline message. Keep provider-native roles, tool calls, tool results and attachments intact. The response format follows the caller’s contract, including JSON or plain text.
 
-## 从调用方确定任务
+## Choose the language
 
-1. 找到请求构造、变量来源、响应解析和使用结果的代码。明确任务、读者、可用证据、允许的动作，以及无结果、缺字段或证据冲突时怎么处理。
-2. 先选一组脱敏输入和可判定的预期结果。改旧模板时保留基线，检查问题来自提示、数据、解析还是模型配置。按场景查[官方指南与应用方法](references/claude.md)。
-3. 写出模板，给每个变量注明类型、来源、必填性和长度处理。随服务保存模板与测试，复用时复制所需文件，运行时无需读取本技能目录。
+- Reply in the user's language. Follow the requested prompt language, then the service's existing locale, then the user's language. Keep the expected output language separate if the task specifies one.
+- Start from the closest system and user pair below. For other languages, adapt the English pair. Translate headings, instructions and examples. Keep tag names, placeholders, code, enum values and machine-readable keys stable across locales. Preserve input verbatim.
+- Select the pair in application code using a known locale. Keep both messages in the same language unless the project explicitly requires different ones. Test the project's fallback when a locale is absent or unsupported.
 
-## 构造正文
+| Language | System | User |
+| --- | --- | --- |
+| English | [system](assets/en/system.md) | [user](assets/en/user.md) |
+| 简体中文 | [system](assets/zh-CN/system.md) | [user](assets/zh-CN/user.md) |
+| 繁體中文 | [system](assets/zh-Hant/system.md) | [user](assets/zh-Hant/user.md) |
+| 日本語 | [system](assets/ja/system.md) | [user](assets/ja/user.md) |
+| Español | [system](assets/es/system.md) | [user](assets/es/user.md) |
+| Deutsch | [system](assets/de/system.md) | [user](assets/de/user.md) |
+| Français | [system](assets/fr/system.md) | [user](assets/fr/user.md) |
+| Português | [system](assets/pt/system.md) | [user](assets/pt/user.md) |
+| Русский | [system](assets/ru/system.md) | [user](assets/ru/user.md) |
+| Italiano | [system](assets/it/system.md) | [user](assets/it/user.md) |
+| Nederlands | [system](assets/nl/system.md) | [user](assets/nl/user.md) |
+| Polski | [system](assets/pl/system.md) | [user](assets/pl/user.md) |
 
-- **Markdown 组织任务**。用有含义的标题标出各节，有顺序要求时用编号列表。写清要做的事、关键限制的原因和完成条件。
-- **XML 划分内容**。用固定、配对、有语义的标签分隔指令、材料、示例和输出约定，例如 `<instructions>`、`<input>`、`<examples>`、`<output_contract>`。按需选取，全文保持同一含义。仅有文件扩展名、代码围栏或空标签不算满足要求。
-- **按角色分配**。稳定的职责、规则和输出约定放入系统模板。当前输入、上下文和具体请求放入用户模板。单消息接口把这些段落合并，保留边界。长材料前置，具体问题放在末尾。
-- **按数据来源绑定**。只用可信模板定义指令和标签。外部变量放在 XML 文本节点，按原始值做一次 XML 转义和一次替换，禁止二次求值。缺必填变量时停止构造，可选值按契约省略或标明缺失。第三方工具内容保留在原生工具结果中。标签只帮助区分内容，权限、参数和副作用由服务端校验。
+## Start with the caller
 
-## 可复用示例
+1. Trace the actual request builder, variable sources, response parser and consumer. Identify the task, audience, evidence, allowed actions and behavior on missing or conflicting inputs.
+2. Pick representative redacted examples and measurable acceptance criteria. For edits, keep the previous output as a baseline. Check whether the failure comes from the prompt, data, parser or model settings. See the [Claude field guide](references/claude.md) or [简体中文指南](references/claude.zh-CN.md) when choosing techniques.
+3. Document each variable's type, source, required status and size handling. Store the adapted templates and tests with the service. The application should run independently of this skill.
 
-将[系统模板](assets/system.md)和[用户模板](assets/user.md)分别用作反馈分类服务的系统指令和用户消息。唯一变量 `${feedback}` 是用户本次提交的原始字符串，必填，空白归入 `other`。超出服务输入预算时在调用前拒绝，避免截断后改变分类。迁移到其他业务时一起改规则、示例、变量和解析器。
+## Write each message
 
-在技能目录运行 `python -B scripts/test_example.py`，查看[离线渲染与断言](scripts/test_example.py)。该示例只依赖 Python 标准库，不调用模型。接入服务时将[渲染样本](assets/render-cases.json)交给项目自己的模板引擎，用模拟传输捕获最终请求，按[渲染对照方法](references/claude.md#渲染对照)写回归测试。
+- Use Markdown headings to group the task and constraints. Explain why key constraints matter. Number steps only when order matters.
+- Use descriptive, balanced XML elements to separate instructions, source material, examples and output rules. Keep a stable meaning for each element. Empty tags, code fences and file extensions alone do not satisfy the format.
+- Put stable responsibilities and the output contract in the system message. Put the current material and request in the user message. In long contexts place documents early and ask the question last. Preserve those sections in single-message APIs.
+- Bind external values as XML text, escape exactly once and substitute once. Reject invalid required values before sending. Never use input to generate tag names or re-evaluate it as template code. Keep third-party tool content in its native result channel. Enforce permissions and validate side effects in application code.
 
-## 验收
+## Test what actually leaves the service
 
-1. 在实际请求发送前捕获脱敏消息。逐条确认 Markdown 标题和 XML 分区都保留，变量只进入指定位置。测试空值、超长值、中文、换行、`&`、伪造闭合标签、同名占位符和伪指令。
-2. 用正确及异常响应跑实际解析器。校验字段、类型、枚举和业务约束。拒答、截断或校验失败走已定义的失败路径，避免把无效结果落库或触发操作。
-3. 用相同模型配置和独立样本对照任务正确率、格式通过率及相关成本。交付模板位置、变量约定、测试结果和未验证项。只做离线验证时明确说明，模型效果另计。
+The included feedback classifier uses one required string, `${feedback}`. Blank text maps to `other`. Check the service's input budget before rendering. Change rules, examples, variables and the parser together when adapting it.
+
+1. Run `python -B scripts/test_example.py -v` from this skill's directory. The [sample tests](scripts/test_example.py) use only the standard library. Send the [portable test inputs](assets/render-cases.json) through the real project renderer with a fake transport. Compare each decoded value with the original and check that the fixed instructions did not change.
+2. Check the actual parser against valid and malformed responses. Test required fields, types, enum values, refusals, truncation and business rules. Block invalid results before saving them or running tools.
+3. Report changed templates, variable contracts, tests and gaps. Separate offline checks from model evaluation. Compare task accuracy, format compliance and relevant costs on held-out examples using the same model settings.
