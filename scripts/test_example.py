@@ -8,7 +8,9 @@ from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets"
+ROOT = Path(__file__).resolve().parents[1]
+# WorkBuddy bundles the same template pairs under templates/.
+ASSETS = ROOT / "assets" if (ROOT / "assets").is_dir() else ROOT / "templates"
 LOCALES = ("en", "zh-CN", "zh-Hant", "ja", "es", "de", "fr", "pt", "ru", "it", "nl", "pl")
 
 

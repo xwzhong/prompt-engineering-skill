@@ -7,27 +7,45 @@
 
 <p align="center">
   <a href="assets"><img src="https://img.shields.io/badge/languages-12-087F71" alt="12 languages"></a>
-  <a href="https://github.com/xwzhong/prompt-engineering-skill/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/version-2.0.0-4C6380" alt="v2.0.0"></a>
+  <a href="https://github.com/xwzhong/prompt-engineering-skill/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/version-2.0.1-4C6380" alt="v2.0.1"></a>
   <a href="SKILL.md"><img src="https://img.shields.io/badge/prompt-Markdown_%2B_XML-6756A4" alt="Markdown + XML"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="MIT"></a>
 </p>
 
-**看看你的后台实际发给模型的提示词。**
+**基于 [Anthropic 官方 Claude 提示工程指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)。**
 
-让 Codex 或 Claude Code 用你的语言编写提示词，用 Markdown + XML 分隔指令和数据，再离线验证最终请求。模型回复沿用业务接口约定的格式。
+这款独立技能用 Markdown + XML 分隔后台提示词中的指令和数据，提供 12 种语言的模板。你可以离线检查实际发给模型的请求，保留现有接口的响应格式。
 
 ## 快速上手
 
-[Skills CLI](https://github.com/vercel-labs/skills) · Node.js 22.20+ · npm
+[**WorkBuddy**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [WorkBuddy ZIP ↓](https://github.com/xwzhong/prompt-engineering-skill/releases/latest/download/prompt-engineering-skill-workbuddy.zip)<br>
+在「技能 → 添加技能 → 上传技能」中选择 ZIP 文件，无需解压。
+
+[**Skills CLI**](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · Node.js 22.20+ · npm
 
 ```sh
-npx skills add xwzhong/prompt-engineering-skill -g
+npx skills add xwzhong/prompt-engineering-skill -g -a cursor
 ```
 
-[ZIP ↓](https://github.com/xwzhong/prompt-engineering-skill/releases/latest/download/prompt-engineering-skill.zip) · 解压后将整个技能文件夹放入 Codex 的 `~/.agents/skills/` 或 Claude Code 的 `~/.claude/skills/`。
+上面的命令用于 Cursor。使用其他客户端时，将 `cursor` 换成表中对应的 `-a` 参数值。也可将[通用 ZIP](https://github.com/xwzhong/prompt-engineering-skill/releases/latest/download/prompt-engineering-skill.zip) 解压到表中目录。
 
-[Codex](https://developers.openai.com/codex/skills/) · `$prompt-engineering-skill`<br>
-[Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
+| 客户端 | `-a` | 手动安装目录 |
+| --- | --- | --- |
+| [Cursor](https://cursor.com/docs/skills) | `cursor` | `~/.agents/skills/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `~/.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude-code` | `~/.claude/skills/` |
+| [GitHub Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `github-copilot` | `~/.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini-cli` | `~/.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `~/.agents/skills/` |
+| CodeBuddy | `codebuddy` | `~/.codebuddy/skills/` |
+| Trae | `trae` | `~/.trae/skills/` |
+| Trae CN | `trae-cn` | `~/.trae-cn/skills/` |
+
+### 新建对话试一试
+
+Cursor · `/` → `prompt-engineering-skill`<br>
+Codex · `$prompt-engineering-skill`<br>
+Claude Code · `/prompt-engineering-skill`
 
 ```text
 检查我的用户反馈分类服务，保留原有的 JSON 字段。

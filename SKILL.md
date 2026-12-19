@@ -1,12 +1,16 @@
 ---
 name: prompt-engineering-skill
-description: Build, edit, assemble, or review backend LLM prompt templates using Markdown + XML. Use for system prompts, user messages, inline prompts, retries, tool workflows, and regression tests of rendered requests. 后台提示词模板构造、修改和评审时必用。 Excludes ordinary HTML, email and deployment templates.
+description: Apply Anthropic's Claude prompt engineering guidance when building, editing or reviewing backend LLM prompts. Use Markdown + XML for system prompts, user messages, inline prompts, retries and tool workflows. Test the rendered request. 后台提示词模板构造、修改和评审时必用。 Excludes ordinary HTML, email and deployment templates.
 license: MIT
 ---
 
 # Prompt Engineering Skill
 
+This independent skill adapts [Anthropic’s official Claude prompt engineering guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview). The following format is a project convention.
+
 **Every prompt template must combine Markdown headings and meaningful XML sections in the final message sent to the model.** Apply this rule separately to each templated system, user, retry and pipeline message. Keep provider-native roles, tool calls, tool results and attachments intact. The response format follows the caller’s contract, including JSON or plain text.
+
+Resolve the links below relative to this file. If the client cannot access project files, ask for the relevant templates and a redacted request. If it cannot run commands, review the example by hand and report which checks remain unrun.
 
 ## Choose the language
 

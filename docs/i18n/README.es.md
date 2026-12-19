@@ -7,27 +7,45 @@
 
 <p align="center">
   <a href="../../assets"><img src="https://img.shields.io/badge/languages-12-087F71" alt="12 languages"></a>
-  <a href="https://github.com/xwzhong/prompt-engineering-skill/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/version-2.0.0-4C6380" alt="v2.0.0"></a>
+  <a href="https://github.com/xwzhong/prompt-engineering-skill/releases/tag/v2.0.1"><img src="https://img.shields.io/badge/version-2.0.1-4C6380" alt="v2.0.1"></a>
   <a href="../../SKILL.md"><img src="https://img.shields.io/badge/prompt-Markdown_%2B_XML-6756A4" alt="Markdown + XML"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569" alt="MIT"></a>
 </p>
 
-**Comprueba qué envía tu aplicación al modelo.**
+**Basada en la [guía oficial de Anthropic sobre ingeniería de prompts para Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview).**
 
-Pide a Codex o Claude Code que redacte prompts en español, separe las instrucciones de los datos con Markdown + XML y pruebe la petición final sin conexión. Conserva el formato de respuesta de tu aplicación.
+Esta habilidad independiente separa instrucciones y datos con Markdown + XML en los prompts del backend. Incluye plantillas en 12 idiomas para probar la solicitud final sin conexión y conservar el formato de respuesta de tu aplicación.
 
 ## Inicio rápido
 
-[Skills CLI](https://github.com/vercel-labs/skills) · Node.js 22.20+ · npm
+[**WorkBuddy**](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [WorkBuddy ZIP ↓](https://github.com/xwzhong/prompt-engineering-skill/releases/latest/download/prompt-engineering-skill-workbuddy.zip)<br>
+En Habilidades → Añadir habilidad → Subir habilidad, selecciona el ZIP sin descomprimirlo.
+
+[**Skills CLI**](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · Node.js 22.20+ · npm
 
 ```sh
-npx skills add xwzhong/prompt-engineering-skill -g
+npx skills add xwzhong/prompt-engineering-skill -g -a cursor
 ```
 
-[ZIP ↓](https://github.com/xwzhong/prompt-engineering-skill/releases/latest/download/prompt-engineering-skill.zip) · Extrae la carpeta en `~/.agents/skills/` para Codex o en `~/.claude/skills/` para Claude Code.
+Para otro cliente, sustituye `cursor` por el valor de `-a` de la tabla. Para instalar a mano, extrae el [ZIP estándar](https://github.com/xwzhong/prompt-engineering-skill/releases/latest/download/prompt-engineering-skill.zip) en el directorio indicado.
 
-[Codex](https://developers.openai.com/codex/skills/) · `$prompt-engineering-skill`<br>
-[Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
+| Cliente | `-a` | Directorio de instalación manual |
+| --- | --- | --- |
+| [Cursor](https://cursor.com/docs/skills) | `cursor` | `~/.agents/skills/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `~/.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude-code` | `~/.claude/skills/` |
+| [GitHub Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `github-copilot` | `~/.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini-cli` | `~/.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `~/.agents/skills/` |
+| CodeBuddy | `codebuddy` | `~/.codebuddy/skills/` |
+| Trae | `trae` | `~/.trae/skills/` |
+| Trae CN | `trae-cn` | `~/.trae-cn/skills/` |
+
+### Pruébalo en un chat nuevo
+
+Cursor · `/` → `prompt-engineering-skill`<br>
+Codex · `$prompt-engineering-skill`<br>
+Claude Code · `/prompt-engineering-skill`
 
 ```text
 Revisa mi clasificador de comentarios. Mantén los campos JSON.
