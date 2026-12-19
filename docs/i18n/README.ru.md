@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Проверь классификатор отзывов. Сохрани поля JSON и покажи, что отправляется модели, если отзыв содержит закрывающий тег XML.
+Проверь классификатор отзывов. Сохрани поля JSON.
+Покажи, что отправляется модели, если в отзыве есть закрывающий тег XML.
 ```
 
 ## От исходного отзыва до готового промпта

@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Vérifie mon système de tri des retours. Garde les champs JSON et teste la requête envoyée lorsqu’un commentaire contient une balise XML fermante.
+Vérifie le tri des retours en conservant les champs JSON.
+Teste la requête envoyée si le texte contient une balise XML fermante.
 ```
 
 ## Du commentaire au prompt final

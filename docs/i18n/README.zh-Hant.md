@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-請檢查我的使用者意見分類服務。保留 JSON 欄位，測試意見中含有 XML 結束標籤時，後端實際送出了什麼。
+檢查我的使用者意見分類服務，保留原有的 JSON 欄位。
+測試意見中含有 XML 結束標籤時，後端實際送出了什麼。
 ```
 
 ## 從原始意見到實際送出的提示詞

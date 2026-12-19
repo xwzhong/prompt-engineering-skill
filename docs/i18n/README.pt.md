@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Revise meu classificador de comentários. Mantenha os campos JSON e teste o que é enviado quando o texto contém uma tag XML de fechamento.
+Revise meu classificador de comentários. Mantenha os campos JSON.
+Teste o que é enviado se o texto contiver uma tag de fechamento XML.
 ```
 
 ## Do comentário original ao prompt final

@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-フィードバックの分類処理を確認してください。JSON のフィールドは変えずに、投稿に XML の終了タグが含まれる場合の送信内容をテストしてください。
+フィードバックの分類処理を確認し、JSON の項目は維持してください。
+投稿に XML の終了タグが含まれる場合の送信内容をテストしてください。
 ```
 
 ## 入力から送信用プロンプトまで

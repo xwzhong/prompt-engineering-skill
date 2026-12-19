@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Sprawdź mój klasyfikator opinii. Zachowaj pola JSON i przetestuj, co zostanie wysłane, gdy opinia zawiera znacznik zamykający XML.
+Sprawdź klasyfikator opinii. Zachowaj pola JSON.
+Pokaż, co wysyła aplikacja, gdy opinia zawiera znacznik zamykający XML.
 ```
 
 ## Od opinii użytkownika do gotowego promptu

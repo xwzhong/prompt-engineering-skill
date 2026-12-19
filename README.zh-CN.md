@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-帮我检查用户反馈分类服务。保留 JSON 字段，测试评论里出现 XML 闭合标签时，后台实际发出了什么。
+检查我的用户反馈分类服务，保留原有的 JSON 字段。
+测试评论里出现 XML 闭合标签时，后台实际发出了什么。
 ```
 
 ## 从一条原始反馈到最终提示词

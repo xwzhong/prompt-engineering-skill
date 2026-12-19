@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Prüfe meine Klassifizierung von Rückmeldungen. Behalte die JSON-Felder bei und teste, was bei einem schließenden XML-Tag im Text gesendet wird.
+Prüfe die Klassifizierung von Rückmeldungen. Behalte die JSON-Felder bei.
+Teste, was bei einem schließenden XML-Tag im Text gesendet wird.
 ```
 
 ## Von der Rückmeldung zum fertigen Prompt

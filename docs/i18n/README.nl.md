@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Controleer mijn indeling van productfeedback. Behoud de JSON-velden en test wat er wordt verstuurd als een reactie een afsluitende XML-tag bevat.
+Controleer de indeling van productfeedback. Behoud de JSON-velden.
+Test wat er wordt verstuurd als de tekst een XML-eindtag bevat.
 ```
 
 ## Van oorspronkelijke reactie tot uiteindelijke prompt

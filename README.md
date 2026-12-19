@@ -30,7 +30,8 @@ npx skills add xwzhong/prompt-engineering-skill -g
 [Claude Code](https://code.claude.com/docs/en/skills) · `/prompt-engineering-skill`
 
 ```text
-Review my feedback classifier. Keep its JSON fields and test what happens when a comment contains a closing XML tag.
+Review my feedback classifier. Keep the existing JSON fields.
+Test what the backend sends when a comment contains a closing XML tag.
 ```
 
 ## From raw feedback to a rendered prompt
