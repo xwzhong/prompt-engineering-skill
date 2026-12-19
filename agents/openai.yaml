@@ -1,0 +1,4 @@
+interface:
+  display_name: "后台提示词模板"
+  short_description: "按 Claude 提示工程指南构造和验收 Markdown + XML 后台提示词模板"
+  default_prompt: "使用 $backend-prompts 为后台服务构造 Markdown + XML 提示词模板，并验证渲染结果和输出契约。"
